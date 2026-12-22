@@ -1,0 +1,45 @@
+﻿@using MercPass.Models
+@model PassOut
+
+@{
+    ViewData["Title"] = "Delete";
+   Layout = "~/Views/Shared/_MerchLayout.cshtml";
+
+}
+<div class="head">
+    <div>
+        <h1>Delete Pass-out?</h1>
+        <p class="sub">This action cannot be undone.</p>
+    </div>
+</div>
+
+<section class="card narrow">
+    <dl class="dl">
+        <dt>Employee Number</dt>
+        <dd>@Model.EmployeeId</dd>
+
+        <dt>Company Name</dt>
+        <dd>@Model.Name</dd>
+
+        <dt>Reason</dt>
+        <dd>@Model.Reason</dd>
+
+        <dt>Date</dt>
+        <dd>@Model.Date.ToString("dd MMM yyyy")</dd>
+
+        <dt>Clocked In at</dt>
+        <dd>@Model.ClockedIn.ToString("HH:mm")</dd>
+
+        <dt>Leaving at</dt>
+        <dd>@Model.Time.ToString("HH:mm")</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.EmployeeId" />
+
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a asp-action="Details" class="btn btn-ghost">Cancel</a>
+        </div>
+    </form>
+</section>

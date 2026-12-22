@@ -1,0 +1,120 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MercPass.Models
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@{
+    var active = ViewData["Active"]? .ToString() ?? "";
+}
+<!DOCTYPE html>
+    <head><title>MercPass</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width-device-width , initial-scale=1.0" />
+        @* <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> *@
+        <link rel="stylesheet" href="~/css/mercpass.css" asp-append-version="true"/>
+        </head>
+<body class="dash-body">
+
+    <div class="shell">
+
+        <aside class="side">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+                    <h2>MercPass</h2>
+                    <span>PASS MANAGEMENT</span>
+                </div>
+            </div>
+
+            <div class="nav-heading">WORKSPACE</div>
+
+            
+                @if(SignInManager.IsSignedIn(User) && User.IsInRole("Merchandiser"))
+                {
+                <nav class="nav">
+                      <a asp-controller="Merchandiser"
+                   asp-action="MerchantDashboard"
+                   class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a asp-controller="Merchandiser"
+                   asp-action="Create"
+                   class="nav-link">
+                    <i class="bi bi-file-earmark-plus"></i>
+                    <span>New Pass-Out</span>
+                </a>
+
+                <a asp-controller="Merchandiser"
+                   asp-action="Details"
+                   class="nav-link">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Pass-Out History</span>
+                </a>
+
+            </nav>
+                    
+                }
+                @if(SignInManager.IsSignedIn(User) && User.IsInRole("Manager"))
+            {
+                <nav class="nav">
+                      <a asp-controller="Manager"
+                   asp-action="ManagerDashboard"
+                   class="nav-link">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+               </nav>
+                
+            }
+            <div class="side-bottom">
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div class="user-info">
+                        <strong>@User.Identity?.Name</strong>
+                        <span>Merchandiser</span>
+                    </div>
+                </div>
+
+                <form asp-controller="Account"
+                      asp-action="LogOut"
+                      method="post">
+
+                    <button type="submit" class="logout-btn">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Sign Out</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+            <main class="content">
+                @if(TempData["Success"] != null) 
+                {
+                <div class="alert alert-ok">@TempData["Success"]</div>
+                }
+                @if(TempData["Error"] != null )
+                {
+                    <div class="alert alert-bad">@TempData["Error"]</div>
+                }
+
+            @RenderBody()
+            </main>
+        </div>
+        @await RenderSectionAsync("Scripts", required:false)
+
+
+    </body>
+</html>

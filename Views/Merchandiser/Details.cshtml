@@ -1,0 +1,148 @@
+﻿@using MercPass.Models
+@model List<PassOut>
+
+@{
+    ViewData["Title"] = "Pass-Out Details";
+    ViewData["Active"] = "Details";
+    Layout = "~/Views/Shared/_MerchLayout.cshtml";
+    var selectedId = ViewData["Selected Id"] as int?;
+
+}
+<div class="history-page">
+    <div class="history-heading">
+        <div>
+            <span class="page-eyebrow">MERCHANDISER WORKSPACE</span>
+            <h1>Pass-Out History</h1>
+            <p>View and show the security your submitted pass-out requests.</p>
+        </div>
+
+        <div class="history-icon">
+            <i class="bi bi-clock-history"></i>
+        </div>
+    </div>
+
+@if (!Model.Any())
+{
+        <div class="empty-history">
+            <i class="bi bi-folder2-open"></i>
+            <h3>No pass-out records yet</h3>
+            <p>Your submitted requests will appear here.</p>
+    </div>
+}
+ else
+     {
+              
+    <div class="history-list">
+
+        @foreach (var p in Model)
+        {
+            <section class="history-card @(p.EmployeeId == selectedId ? "selected-card" : "")">
+
+                @if (p.EmployeeId == selectedId)
+                {
+                    <span class="new-tag">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Just submitted
+                    </span>
+                }
+
+                <div class="history-card-header">
+                    <div>
+                        <span class="record-label">PASS-OUT RECORD</span>
+                        <h2>@p.CompanyName</h2>
+                        <span class="record-date">
+                            <i class="bi bi-calendar3"></i>
+                            @p.Date.ToString("dd MMM yyyy")
+                        </span>
+                    </div>
+
+                    <span class="status-badge
+                            @(p.Status == "Approved" ? "status-approved" :
+                              p.Status == "Rejected" ? "status-rejected" :
+                              "status-pending")">
+                        @p.Status
+                    </span>
+                </div>
+
+                <div class="history-divider"></div>
+
+                <div class="history-details">
+
+                    <div class="detail-item">
+                        <span>Employee Number</span>
+                        <strong>@p.EmployeeId</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Company Name</span>
+                        <strong>@p.CompanyName</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Reason</span>
+                        <strong>@p.Reason</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Clocked In At</span>
+                        <strong>
+                            <i class="bi bi-clock"></i>
+                            @p.ClockedIn.ToString("HH:mm")
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Leaving At</span>
+                        <strong>
+                            <i class="bi bi-box-arrow-right"></i>
+                            @p.Time.ToString("HH:mm")
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Current Status</span>
+                        <strong>@(string.IsNullOrEmpty(p.Status) ? "Pending" : p.Status)</strong>
+                    </div>
+
+                </div>
+
+                @if (p.Status == null || p.Status == "Pending")
+                {
+                    <div class="history-actions">
+
+                        <a  asp-action="Delete" 
+                           asp-route-id="@p.EmployeeId"
+                           class="delete-btn"
+                           onclick="return confirm('Are you sure you want to delete this pass-out request?');">
+                            <i class="bi bi-trash3"></i>
+                            Delete Request
+                        </a>
+
+                    </div>
+                }
+
+            </section>
+        }
+          }
+
+    </div>
+    <div class="history-footer">
+        <a asp-action="MerchantDashboard" class="back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+            
+  }         
+      
+
+
+  
+
+    
+
+
+
+
+

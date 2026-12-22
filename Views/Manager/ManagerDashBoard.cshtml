@@ -1,0 +1,104 @@
+﻿
+@using MercPass.Models
+@model List<PassOut>
+
+@{
+    ViewData["Title"] = "ManagerDashboard";
+    ViewData["Active"] = "Home";
+    Layout = "~/Views/Shared/_MerchLayout.cshtml";
+    <Link href="~/css/mercpass.css" />
+    int pending = Model.Count(p => p.Status == null || p.Status == "Pending");
+    int approved = Model.Count(p => p.Status == "Approved");
+    int declined = Model.Count(p => p.Status == "Declined");
+}
+
+
+    <div class="manager-header">
+        <div>
+            <h1>Managers Dashboard</h1>
+            <p class="manager-description">Enter your name, choose only yes or no, and save.</p>
+        </div>
+        <a asp-action="DownloadCsv" class="manager-download">Download CSV</a>
+    </div>
+
+    <div class="manager-stats">
+        <div class="manager-stat">
+            <span class="manager-stat-number">@pending</span>
+            <span>Pending</span>
+        </div>
+        <div class="manager-stat">
+            <span class="manager-stat-number">@approved</span>
+            <span>Approved</span>
+        </div>
+        <div class="manager-stat">
+            <span class="manager-stat-number">@declined</span>
+            <span>Decline</span>
+        </div>
+    </div>
+
+    <section class="manager-stat">
+        <h2>Recent requests</h2>
+
+        @if (!Model.Any())
+        {
+            <p class="manager-empty">No Pass-outs have been submitted yet</p>
+        }
+        else
+        {
+            <div class="manager-grid">
+                @foreach (var p in Model)
+                {
+                    var s = p.Status ?? "Pending";
+
+                    <section class="manager-request">
+
+                        <div class="manager-request-header">
+                            <strong class="manager-employee-name">@p.Name</strong>
+                            <span class="manager-status status-@s.ToLower()">@s</span>
+                        </div>
+
+                        <dl class="manager-details">
+                            <dt>EmployeeNumber:</dt>
+                            <dd>@p.EmployeeId</dd>
+
+                            <dt>Company Name</dt>
+                            <dd>@p.CompanyName</dd>
+
+                            <dt>Reason</dt>
+                            <dd>@p.Reason</dd>
+
+                            <dt>Date</dt>
+                            <dd>@p.Date.ToString("dd MMM yyy")</dd>
+
+                            <dt>Clocked In at</dt>
+                            <dd>@p.ClockedIn.ToString("HH:mm")</dd>
+
+                            <dt>Leaving at</dt>
+                            <dd>@p.Time.ToString("HH:mm")</dd>
+
+                            <dt>Decided by</dt>
+                            <dd>@(string.IsNullOrEmpty(p.managersName) ? "-" : p.managersName)</dd>
+                        </dl>
+
+                        <form asp-controller="Manager" asp-action="updateStatus" method="post" class="manager-decision-form">
+
+                            <input type="hidden" name="id" value="@p.EmployeeId" />
+
+                            <label class="manager-label">Your name</label>
+                            <input type="text" name="managerName" placeholder="Your name" maxlength="60" required  />
+
+                            <label class="manager-label" for="status-@p.EmployeeId">Approve?</label>
+
+                            <select id="status-@p.EmployeeId" name="status" required>
+                                <option value="" disabled selected="@(s == "Pending")">Choose...</option>
+                                <option value="Approved" selected="@(s == "Approved")">Yes</option>
+                                <option value="Declined" selected="@(s == "Declined")">No</option>
+                            </select>
+
+                            <button type="submit" class="manager-save-button">Save</button>
+                        </form>
+                    </section>
+                }
+            </div>
+        }
+    </section>

@@ -1,0 +1,54 @@
+﻿@model MercPass2.Models.RegisterModel
+
+<div class="gl">
+
+    <form class="gl-card"
+          asp-controller="Account"
+          asp-action="Register"
+          method="post"
+          enctype="multipart/form-data">
+          <div asp-validation-summary="All " class="alert alert-bad"></div>
+
+        <div class="gl-header">
+            <h1>Create Account</h1>
+            <p class="gl-sub">Enter your details to register as a Merchandiser.</p>
+        </div>
+
+        <p>@ViewBag.Debug</p>
+
+        <div class="gl-group">
+            <label class="gl-label" asp-for="Email">Email Address</label>
+            <input class="gl-input"
+                   type="email"
+                   asp-for="Email"
+                   placeholder="you@example.com"
+                   autocomplete="username"
+                   required>
+        </div>
+
+        <div class="gl-group">
+            <label class="gl-label" asp-for="Password">Password</label>
+            <input class="gl-input"
+                   type="password"
+                   asp-for="Password"
+                   placeholder="Enter your password"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <div class="gl-group">
+            <label class="gl-label" asp-for="ComfirmPassword">Confirm Password</label>
+            <input class="gl-input"
+                   type="password"
+                   asp-for="ComfirmPassword"
+                   placeholder="Confirm your password"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <button class="gl-btn" type="submit">Create Account</button>
+
+    </form>
+
+</div>
+

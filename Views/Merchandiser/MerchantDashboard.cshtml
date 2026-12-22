@@ -1,0 +1,87 @@
+﻿ @using MercPass.Models 
+ @model List<PassOut>
+
+  
+ @{
+    ViewData["Title"] = "MerchantDashboard"; 
+    Layout = "~/Views/Shared/_MerchLayout.cshtml";
+
+
+} 
+
+<div class="manager-header">
+    <div>
+        <h1>Merchandiser Dashboard</h1>
+        <p class="manager-description">Your pass-outs at a glance.</p>
+    </div>
+    <a asp-action="Create" class="manager-download">+ New pass-out</a>
+</div>
+
+
+<section class="card">
+    <h2>Recent requests</h2>
+     
+    @if (!Model.Any())
+    {
+        <div class="empty-history">
+            <i class="bi bi-folder2-open"></i>
+            <h3>No pass-out records yet</h3>
+            <p>Use "New pass-out when you need to step out"</p>
+        </div>
+ 
+    }
+    else
+    {
+        <div class="manager-grid">
+                @foreach (var p in Model)
+                {
+                    var s = p.Status ?? "Pending";
+
+                    <section class="manager-request">
+
+                        <div class="manager-request-header">
+                            <strong class="manager-employee-name">@p.Name</strong>
+                            <span class="manager-status status-@s.ToLower()">@s</span>
+                        </div>
+
+                        <dl class="manager-details">
+                            <dt>EmployeeNumber:</dt>
+                            <dd>@p.EmployeeId</dd>
+
+                            <dt>Company Name</dt>
+                            <dd>@p.CompanyName</dd>
+
+                            <dt>Reason</dt>
+                            <dd>@p.Reason</dd>
+
+                            <dt>Date</dt>
+                            <dd>@p.Date.ToString("dd MMM yyy")</dd>
+
+                            <dt>Clocked In at</dt>
+                            <dd>@p.ClockedIn.ToString("HH:mm")</dd>
+
+                            <dt>Leaving at</dt>
+                            <dd>@p.Time.ToString("HH:mm")</dd>
+
+                            <dt>Decided by</dt>
+                            <dd>@(string.IsNullOrEmpty(p.managersName) ? "-" : p.managersName)</dd>
+                        </dl>
+
+                    <div class="row-actions">
+                        <a asp-action="Details" asp-route-id="@p.EmployeeId" class="btn btn-ghost">View</a>
+                        @if (p.Status == null || p.Status == "Pending")
+                        {
+                            <a asp-action="Delete" asp-route-id="@p.EmployeeId" class="delete-btn"> Delete</a>
+                        }
+                    </div>
+                        </section>
+                    
+                   @*  <span class="chip chip-@p.Status.ToLower()">@p.Status</span> *@
+               
+            }
+            </div>
+       
+      
+    }
+</section>
+

@@ -1,0 +1,177 @@
+@using MercPass.Models
+@model PassOut
+
+@{
+    ViewData["Title"] = "Pass-Out";
+    ViewData["Active"] = "Create";
+    Layout = "~/Views/Shared/_MerchLayout.cshtml"; 
+}
+
+
+<div class="passout-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="page-eyebrow">MERCHANDISER WORKSPACE</span>
+            <h1>New Pass-Out Request</h1>
+            <p>Complete the details below to request permission to leave the premises.</p>
+            <p>Fill in the form and the manager will get back to you</p>
+        </div>
+
+        <div class="page-icon">
+            <i class="bi bi-file-earmark-plus"></i>
+        </div>
+    </div>
+
+    <div class="passout-card">
+
+        <div class="form-heading">
+            <div>
+                <h2>Pass-Out Information</h2>
+                <p>Please ensure all information is correct before submitting.</p>
+            </div>
+            <span class="required-note">* Required fields</span>
+        </div>
+
+        <form asp-controller="Merchandiser" asp-action="Create" method="post">
+
+            <div asp-validation-summary="All"
+                 class="alert alert-bad"></div>
+
+            <!-- REASON -->
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="bi bi-chat-square-text"></i>
+                    <h3>Reason for Leaving</h3>
+                </div>
+
+                <label class="label">Select a reason <span>*</span></label>
+
+                <div class="pills">
+                    @foreach (var r in new[] { "Lunch", "Tea", "Rep is here", "Emergency", "Other" })
+                    {
+                        <label class="pill">
+                            <input type="radio"
+                                   asp-for="Reason"
+                                   value="@r" />
+                            <span>@r</span>
+                        </label>
+                    }
+                </div>
+
+                <span asp-validation-for="Reason" class="field-error"></span>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- EMPLOYEE DETAILS -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <i class="bi bi-person-badge"></i>
+                    <h3>Employee & Company Details</h3>
+                </div>
+
+                <div class="form-grid">
+
+                    @* <div class="field">
+                        <label for="Status" class="label">Status</label>
+                        <input type="text"
+                               name="Status"
+                               id="Status"
+                               placeholder="Enter status" />
+                    </div> *@
+
+                    @* <div class="field">
+                        <label for="EmployeeId" class="label">
+                            Employee Identification
+                        </label>
+                        <input type="text"
+                               name="EmployeeId"
+                               id="EmployeeId"
+                               placeholder="Enter employee ID" />
+                    </div> *@
+
+                    <div class="field">
+                        <label for="CompanyName" class="label">
+                            Company Name <span>*</span>
+                        </label>
+                        <input type="text"
+                               id="CompanyName"
+                               name="CompanyName"
+                               placeholder="Enter company name"
+                               required />
+                    </div>
+
+                    <div class="field">
+                        <label for="Date" class="label">Date <span>*</span></label>
+                        <input id="Date"
+                               name="Date"
+                               type="date"
+                               value="@Model?.Date.ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="Date" class="field-error"></span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- TIME DETAILS -->
+            <div class="form-section">
+
+                <div class="section-title">
+                    <i class="bi bi-clock"></i>
+                    <h3>Time Information</h3>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="ClockedIn" class="label">
+                            Clocked In At
+                        </label>
+                        <input id="ClockedIn"
+                               name="ClockedIn"
+                               type="time"
+                               value="@Model?.ClockedIn.ToString("HH:mm")" />
+                        <span asp-validation-for="ClockedIn"
+                              class="field-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="Time" class="label">
+                            Leaving At
+                        </label>
+                        <input id="Time"
+                               type="time"
+                               name="Time"
+                               value="@Model?.Time.ToString("HH:mm")" />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a asp-action="MerchantDashboard" class="btn-ghost">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn">
+                    <i class="bi bi-send"></i>
+                    Submit Request
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+
+    <div class="form-footer">
+        <i class="bi bi-shield-check"></i>
+        Your pass-out request will be submitted for management review.
+    </div>
+
+</div>

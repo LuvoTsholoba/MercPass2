@@ -1,0 +1,96 @@
+﻿@model MercPass2.Models.LoginView
+
+@{
+    ViewData["Title"] = "Login";
+   
+}
+
+
+<div class="login-page">
+
+    <div class="login-brand">
+        <div class="brand-content">
+            <div class="brand-logo">
+                <i class="bi bi-shop"></i>
+                <span>MERCHPORTAL</span>
+            </div>
+
+            <div class="brand-message">
+                <span class="brand-tag">MERCHANDISING MANAGEMENT SYSTEM</span>
+                <h1>Smart pass-outs for modern merchandising.</h1>
+                <p>
+                    Create,approve and track merchandising pass-outs 
+                    without paper or delay.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                <span>Build for field team.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-section">
+        <div class="login-card">
+
+            <div class="login-heading">
+                <span class="welcome-label">ACCOUNT ACCESS</span>
+                <h2>Welcome back</h2>
+                <p>Sign in to continue to your workspace.</p>
+            </div>
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-message"></div>
+
+                <div class="form-group">
+                    <label asp-for="Email">Email address</label>
+                    <input class="gl-input"
+                           type="email"
+                           asp-for="Email"
+                           placeholder="name@company.com"
+                           autocomplete="username"
+                           required />
+                    <span asp-validation-for="Email"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">Password</label>
+                    <input class="gl-input"
+                           type="password"
+                           asp-for="Password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required />
+                    <span asp-validation-for="Password"
+                          class="validation-message"></span>
+                </div>
+
+                <button class="gl-btn" type="submit">
+                    Sign in to dashboard
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="login-divider"></div>
+
+            <p class="gl-alt">
+                Don't have an account?
+                <a asp-controller="Account"
+                   asp-action="Register">Create account</a>
+            </p>
+
+            <div class="security-note">
+                <i class="bi bi-shield-lock"></i>
+                Secure access for authorised personnel
+            </div>
+
+        </div>
+    </div>
+
+</div>
